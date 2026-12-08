@@ -1,0 +1,106 @@
+﻿/* [panel] wrapped: ToggleTextUnderline */
+(function () {
+/*
+  ToggleTextUnderline.jsx for Adobe Illustrator
+  Description: Toggle underline on selected text or text frame
+  Date: October, 2025
+  Author: Sergey Osokin, email: hi@sergosokin.ru
+
+  Installation: https://github.com/creold/illustrator-scripts#how-to-run-scripts
+
+  Release notes:
+  0.1 Initial version
+
+  Donate (optional):
+  If you find this script helpful, you can buy me a coffee
+  - via Buymeacoffee: https://www.buymeacoffee.com/aiscripts
+  - via CloudTips: https://pay.cloudtips.ru/p/b81d370e
+  - via Donatty https://donatty.com/sergosokin
+  - via DonatePay https://new.donatepay.ru/en/@osokin
+  - via YooMoney https://yoomoney.ru/to/410011149615582
+
+  NOTICE:
+  Tested with Adobe Illustrator CC 2019-2026 (Mac/Win).
+  This script is provided "as is" without warranty of any kind.
+  Free to use, not for sale
+
+  Released under the MIT license
+  http://opensource.org/licenses/mit-license.php
+
+  Check my other scripts: https://github.com/creold
+*/
+
+//@target illustrator
+app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+
+function main() {
+  if (!/illustrator/i.test(app.name)) {
+    alert('运行环境错误\n请在 Adobe Illustrator 中运行此脚本', '脚本错误');
+    return;
+  }
+
+  if (!app.documents.length) {
+    alert('没有文档\n请打开一个文档后重试', '脚本错误');
+    return;
+  }
+
+  if (!app.selection.length) {
+    alert('选中对象过少\n请至少选择一段文本后重试', '脚本错误');
+    return false;
+  }
+
+  if (app.selection.typename === 'TextRange') {
+    toggleUnderline(app.selection)
+  } else  {
+    var tfs = getTextFrames(app.selection);
+    if (!tfs.length) {
+      alert('未找到文本\n请至少选择一段文本后重试', '脚本错误');
+      return;
+    }
+    for (var i = 0, len = tfs.length; i < len; i++) {
+      toggleUnderline(tfs[i]);
+    }
+  }
+}
+
+/**
+ * Get an array of TextFrames from a given collection
+ * @param {Array} coll - The collection to search for TextFrames
+ * @returns {Array} textFrames - An array containing TextFrames found in the collection
+ */
+function getTextFrames(coll) {
+  var results = [];
+  if (/textrange/i.test(coll.typename)) {
+    return [];
+  } else {
+    for (var i = 0, len = coll.length; i < len; i++) {
+      if (/text/i.test(coll[i].typename)) {
+        results.push(coll[i]);
+      } else if (/group/i.test(coll[i].typename)) {
+        results = results.concat(getTextFrames(coll[i].pageItems));
+      }
+    }
+  }
+  return results;
+}
+
+/**
+ * Toggle underline attribute for all characters in a text range
+ * @param {Object} text - The text range to modify
+ */
+function toggleUnderline(text) {
+  if (!text || !text.characters || !text.characters.length) return;
+  var _chars = text.characters;
+  var isCurrUnderlined = _chars[0].characterAttributes.underline;
+  if (text.typename === 'TextRange') {
+    text.characterAttributes.underline = !isCurrUnderlined;
+  } else {
+    text.textRange.characterAttributes.underline = !isCurrUnderlined;
+  }
+}
+
+// Run script
+try {
+  main();
+} catch (err) { throw err; }
+})();

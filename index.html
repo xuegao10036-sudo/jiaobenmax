@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>AI 脚本面板</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="bar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="title">AI 脚本面板</span>
+      <span class="count" id="count">0</span>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 9.4a4.6 4.6 0 1 0-1.2 1.2l3 3 .9-.9-3-3zM7 10.2A3.2 3.2 0 1 1 7 3.8a3.2 3.2 0 0 1 0 6.4z"/></svg>
+      <input id="q" type="text" placeholder="搜索：画板 / 渐变 / 命名…" autocomplete="off" spellcheck="false">
+      <button id="qClear" class="qclear" title="清空">×</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main class="grid" id="list"></main>
+
+  <div class="empty" id="empty" hidden>
+    <div class="empty-ico">⌕</div>
+    <div class="empty-txt">没有匹配的脚本</div>
+  </div>
+
+  <footer class="foot">
+    <span class="status" id="status">就绪</span>
+    <span class="hint" id="hint"></span>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/csinterface.js"></script>
+<script src="js/scripts-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
