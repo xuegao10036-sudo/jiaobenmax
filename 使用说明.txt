@@ -9,6 +9,7 @@
 
 脚本来源：Sergey Osokin (creold/illustrator-scripts)，MIT 协议，
 可自由使用和修改。原脚本逻辑一行未改，只是加了一层隔离壳。
+完整许可证文本见同目录 LICENSE，项目说明见 README.md。
 
 
 二、安装（只需一次）
@@ -56,6 +57,8 @@ jiaobenmax/                    ← 整个文件夹就是面板本体
 ├─ 安装.bat                     双击安装
 ├─ 卸载.bat                     双击卸载
 ├─ 使用说明.txt                 本文件
+├─ README.md                    项目说明（GitHub 首页展示）
+├─ LICENSE                      MIT 许可证（含原作者版权声明）
 ├─ VERSION.txt                  版本号（安装脚本读它）
 ├─ CSXS/manifest.xml            扩展清单（宿主 AI 22.0 及以上）
 ├─ index.html                   面板页面
