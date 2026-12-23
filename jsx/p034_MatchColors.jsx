@@ -65,8 +65,8 @@ function main() {
   }
 
   if (!selection.length || selection.typename === 'TextRange') {
-    alert('选中对象过少\n请选择两条路径、编组或文本对象，'
-    + 'or swatches with objects and try again', '脚本错误');
+    alert('选中对象过少\n请选择两条路径、编组、文本对象，'
+    + '或带色板的对象后重试', '脚本错误');
     return false;
   }
 
@@ -97,8 +97,8 @@ function main() {
   }
 
   if (selection.length < 2 && swatches.length < 2) {
-    alert('选中对象过少\n请选择两条路径、编组或文本对象，'
-    + 'or swatches with objects and try again', '脚本错误');
+    alert('选中对象过少\n请选择两条路径、编组、文本对象，'
+    + '或带色板的对象后重试', '脚本错误');
     return false;
   }
 

@@ -36,7 +36,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 function main() {
   var SCRIPT = {
-    name: 'Select Artboard Objects',
+    name: '选择画板内对象',
     version: 'v0.1.2'
   };
 

@@ -53,7 +53,7 @@ function main() {
   var doc = activeDocument;
 
   // UI
-  var win = new Window('dialog', 'Rename Layer As Text');
+  var win = new Window('dialog', '按文本重命名图层');
       win.alignChildren = ['fill', 'center'];
 
   var opts = win.add('group');
@@ -67,7 +67,7 @@ function main() {
   var currBtn = btns.add('button', undefined, '当前图层', { name: 'ok' });
   var allBtn = btns.add('button', undefined, '全部');
 
-  var copyright = win.add('statictext', undefined, '\u00A9 Sergey Osokin. Visit Github');
+  var copyright = win.add('statictext', undefined, '\u00A9 Sergey Osokin · 访问 GitHub');
       copyright.justify = 'center';
 
   copyright.addEventListener('mousedown', function () {

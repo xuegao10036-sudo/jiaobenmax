@@ -163,6 +163,15 @@ body {
 }
 
 /* ---------- 列表 ---------- */
+.listwrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
 .grid {
   position: relative;
   background: var(--bg);

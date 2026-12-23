@@ -40,7 +40,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);// Fix dra
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'Set Points Coordinates',
+        name: '设置锚点坐标',
         version: 'v0.2'
       };
 

@@ -44,7 +44,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'SelectPointsByType',
+        name: '按类型选锚点',
         version: 'v.2.1.4'
       },
       CFG = {

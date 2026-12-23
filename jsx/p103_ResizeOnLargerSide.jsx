@@ -55,7 +55,7 @@ function main () {
   // Scale factor for Large Canvas mode
   CFG.sf = activeDocument.scaleFactor ? activeDocument.scaleFactor : 1;
 
-  var newSize = prompt('Enter the size on the larger side (' + CFG.units + ')', CFG.size);
+  var newSize = prompt('输入较大边的尺寸（' + CFG.units + '）', CFG.size);
   
   // Prepare value
   if (!newSize.length) return;

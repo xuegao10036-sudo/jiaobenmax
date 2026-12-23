@@ -39,7 +39,7 @@ function main() {
   if (!isCorrectEnv('selection')) return;
 
   var SCRIPT = {
-        name: 'Make Trapping Stroke',
+        name: '补漏白描边',
         version: 'v0.1.1'
       },
       CFG = {
@@ -113,7 +113,7 @@ function main() {
       isPreview.value = CFG.preview;
 
   // Adobe Illustrator Mac OS has bug with add stroke
-  if (CFG.isMac) win.add('statictext', [0, 0, 240, 30], "The 'Force add stroke' option on Mac OS \nmay not work correctly", {multiline: true});
+  if (CFG.isMac) win.add('statictext', [0, 0, 240, 30], "在 Mac OS 上「强制添加描边」选项\n可能无法正常工作", {multiline: true});
   var copyright = win.add('statictext', undefined, '\u00A9 Sergey Osokin. Visit Github');
       copyright.justify = 'center';
 

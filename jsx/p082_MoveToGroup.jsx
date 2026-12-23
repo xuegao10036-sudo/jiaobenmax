@@ -37,7 +37,7 @@ $.localize = true; // Enabling automatic localization
 app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix drag and drop a .jsx file
 
 var SCRIPT = {
-      name: 'Move To Group',
+      name: '移动到编组',
       version: 'v0.1.2'
     },
     CFG = {

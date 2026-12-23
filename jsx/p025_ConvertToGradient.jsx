@@ -44,7 +44,7 @@ var fillBad = 0;
 
 function main() {
   var SCRIPT = {
-        name: 'ConvertToGradient',
+        name: '纯色转渐变',
         version: 'v0.1.4'
       },
       CFG = {
@@ -125,9 +125,9 @@ function main() {
       convertToGradient(selection[i], shiftValue, angleValue, channel, maxValue, gShiftEnd);
     }
     if (fillBad > 0) {
-      alert('填充一个 ' + fillBad + ' objects with flat color ' +
-            '\nAny objects containing gradients, patterns, ' + 
-            'global colors or empty fills will be omitted');
+      alert('有 ' + fillBad + ' 个对象为纯色填充 ' +
+            '\n包含渐变、图案、' + 
+            '全局色或空填充的对象将被忽略');
     }
     dialog.close();
   }

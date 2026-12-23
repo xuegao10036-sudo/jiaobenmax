@@ -38,7 +38,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'Export To DXF',
+        name: '导出 DXF',
         version: 'v.0.1.1'
       },
       CFG = {

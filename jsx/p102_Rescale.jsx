@@ -48,7 +48,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 function main () {
   var SCRIPT = {
-        name: 'Rescale',
+        name: '自动缩放到尺寸',
         version: 'v0.3.4'
       },
       CFG = {

@@ -35,7 +35,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 // Global variables
 var SCRIPT = {
-      name: 'Sync Global Colors Names',
+      name: '全局色名同步',
       version: 'v.0.1'
     },
     LANG = {

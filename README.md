@@ -5,7 +5,7 @@
 ## 来源与授权
 
 - 脚本来自 **Sergey Osokin** 的开源项目 [creold/illustrator-scripts](https://github.com/creold/illustrator-scripts)，**MIT 协议**。
-- 本项目是它的衍生作品：脚本逻辑未改动，只做了三件事——包一层 IIFE 隔离壳（避免 105 个脚本的全局 `main()` 互相覆盖）、界面中文化、加一个 CEP 面板外壳（`index.html` / `css` / `js`）。
+- 本项目是它的衍生作品：脚本逻辑基本未改动，只做了这几件事——包一层 IIFE 隔离壳（避免 105 个脚本的全局 `main()` 互相覆盖）、界面中文化、修复个别上游小问题、加一个 CEP 面板外壳（`index.html` / `css` / `js`）。
 - 每个 `jsx/p*.jsx` 文件头都保留了原作者署名和 MIT 声明；完整的许可证文本见根目录 [LICENSE](LICENSE)。
 - 与上游作者无隶属关系，也未获得其背书。
 
@@ -15,7 +15,7 @@
 2. 双击 `安装.bat`。
 3. 启动 Illustrator，菜单 **窗口 - 扩展功能 - AI 脚本面板**。
 
-安装脚本会把面板复制到 `%APPDATA%\Adobe\CEP\extensions\jiaobenmax`，并写入 `HKCU\Software\Adobe\CSXS.9~13` 的 `PlayerDebugMode=1`（未签名扩展必须开这个）。卸载用 `卸载.bat`。
+安装脚本会把面板复制到 `%APPDATA%\Adobe\CEP\extensions\jiaobenmax`，并写入 `HKCU\Software\Adobe\CSXS.8~13` 的 `PlayerDebugMode=1`（未签名扩展必须开这个）。卸载用 `卸载.bat`。
 
 要求：Illustrator 2018（22.0）及以上；Windows。Mac 需要手动把整个目录放到 `~/Library/Application Support/Adobe/CEP/extensions/jiaobenmax/` 并开启 PlayerDebugMode。
 

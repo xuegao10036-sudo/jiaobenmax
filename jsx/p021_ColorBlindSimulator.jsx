@@ -47,7 +47,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'Color Blind Simulator',
+        name: '色盲模拟',
         version: 'v.0.1'
       },
       CFG = {

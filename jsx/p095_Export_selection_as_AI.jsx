@@ -38,7 +38,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'Export Selection As Ai',
+        name: '导出所选为 Ai',
         version: 'v.0.2'
       },
       CFG = {
@@ -116,7 +116,7 @@ function main() {
   }
 
   folBtn.onClick = function () {
-    var fol = Folder.selectDialog('Select a folder to export');
+    var fol = Folder.selectDialog('选择导出文件夹');
     if (fol != null) {
       folInp.text = decodeURI(fol);
       outFol = fol;
@@ -189,7 +189,7 @@ function isCorrectEnv() {
       case /version/g.test(arg):
         var rqdVers = parseFloat(arg.split(':')[1]);
         if (parseFloat(app.version) < rqdVers) {
-          alert('错误\n抱歉，此脚本仅支持 Illustrator v.' + rqdVers + ' and later');
+          alert('错误\n抱歉，此脚本仅支持 Illustrator v.' + rqdVers + ' 及以上版本');
           return false;
         }
         break;

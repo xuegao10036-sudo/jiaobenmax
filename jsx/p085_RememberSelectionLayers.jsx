@@ -38,7 +38,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 function main() {
   var SCRIPT = {
-        name: 'Remember Selection Layers',
+        name: '记住所选图层',
         version: 'v.0.3'
       },
       CFG = {

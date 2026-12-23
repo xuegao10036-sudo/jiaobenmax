@@ -84,21 +84,30 @@ rem ---------- 复制 ----------
 echo  [2/4] 复制文件...
 mkdir "%DST%" 2>nul
 xcopy "%SRC%CSXS" "%DST%\CSXS" /E /I /Y >nul
+if errorlevel 1 goto :copyfail
 xcopy "%SRC%css"  "%DST%\css"  /E /I /Y >nul
+if errorlevel 1 goto :copyfail
 xcopy "%SRC%js"   "%DST%\js"   /E /I /Y >nul
+if errorlevel 1 goto :copyfail
 xcopy "%SRC%jsx"  "%DST%\jsx"  /E /I /Y >nul
+if errorlevel 1 goto :copyfail
 copy /Y "%SRC%index.html"  "%DST%\index.html"  >nul
+if errorlevel 1 goto :copyfail
 copy /Y "%SRC%VERSION.txt" "%DST%\VERSION.txt" >nul
-if errorlevel 1 (
-    echo  [错误] 复制失败，请检查磁盘空间或权限。
-    echo.
-    pause
-    exit /b 1
-)
+if errorlevel 1 goto :copyfail
+goto :copyok
+
+:copyfail
+echo  [错误] 复制失败，请检查磁盘空间或权限。
+echo.
+pause
+exit /b 1
+
+:copyok
 
 rem ---------- 注册表 ----------
 echo  [3/4] 开启 CEP 调试模式...
-for %%v in (9 10 11 12 13) do reg add "HKCU\Software\Adobe\CSXS.%%v" /v PlayerDebugMode /t REG_SZ /d 1 /f >nul 2>&1
+for %%v in (8 9 10 11 12 13) do reg add "HKCU\Software\Adobe\CSXS.%%v" /v PlayerDebugMode /t REG_SZ /d 1 /f >nul 2>&1
 
 rem ---------- 校验 ----------
 echo  [4/4] 校验安装结果...
@@ -110,6 +119,24 @@ if not exist "%DST%\CSXS\manifest.xml" (
 )
 if not exist "%DST%\jsx\_runner.jsx" (
     echo  [错误] 校验失败：调度器 _runner.jsx 缺失。
+    echo.
+    pause
+    exit /b 1
+)
+if not exist "%DST%\index.html" (
+    echo  [错误] 校验失败：index.html 缺失。
+    echo.
+    pause
+    exit /b 1
+)
+if not exist "%DST%\js\main.js" (
+    echo  [错误] 校验失败：js\main.js 缺失。
+    echo.
+    pause
+    exit /b 1
+)
+if not exist "%DST%\css\style.css" (
+    echo  [错误] 校验失败：css\style.css 缺失。
     echo.
     pause
     exit /b 1

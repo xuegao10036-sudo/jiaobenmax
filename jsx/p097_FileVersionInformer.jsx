@@ -32,10 +32,10 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 function main() {
 	var progCounter = 1,
 			files = [],
-			sourceFolder = Folder.selectDialog('Select the folder with Illustrator .ai, .eps files');
+			sourceFolder = Folder.selectDialog('选择包含 Illustrator .ai / .eps 文件的文件夹');
 	
 	// Progress bar
-	var win = new Window('palette', 'FileVersionInformer', [150, 150, 600, 260]);
+	var win = new Window('palette', '文件版本信息', [150, 150, 600, 260]);
 	win.pnl = win.add('panel', [10, 10, 440, 100], undefined);
 	win.pnl.progBar = win.pnl.add('progressbar', [20, 35, 410, 50], 0, 100);
 	win.pnl.progBarLabel = win.pnl.add('statictext', [20, 20, 320, 35], '0%');
@@ -52,7 +52,7 @@ function main() {
 			//Show Progress bar
 			win.show();
 			resultFile.open('a+');
-			resultFile.writeln('List of .ai, .eps files in Folder & Subolders');
+			resultFile.writeln('文件夹及其子文件夹中的 .ai、.eps 文件清单');
 			resultFile.writeln("------------------");
 			for (var i = 0, fLen = files.length; i < fLen; i++) {
 				// Change Progress bar
@@ -60,11 +60,12 @@ function main() {
 				win.pnl.progBarLabel.text = win.pnl.progBar.value.toFixed(0) + "%";
 				win.update();
 				// Writing current file name and Illustrator version
-				resultFile.writeln("File '" + decodeURI(files[i].name) + "' saved as " + getVersion(files[i]));
+				resultFile.writeln('文件「' + decodeURI(files[i].name) + '」保存版本：' + getVersion(files[i]));
 				progCounter++;
 			}
 			resultFile.writeln();
 			resultFile.close();
+			win.close();
 			alert('脚本执行完毕\n请在源文件夹查看 "FileVersionInformer.txt"');
 		} else {
 			alert('没有找到匹配的文件');

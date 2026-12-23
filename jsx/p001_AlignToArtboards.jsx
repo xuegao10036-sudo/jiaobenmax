@@ -41,7 +41,8 @@ function main() {
       },
       CFG = {
         note: '{artboard}',
-        refHint: ['Top Left', '上', 'Top Right', '左', 'Center', '右', 'Bottom Left', '下', 'Bottom Right'],
+        refHint: ['Top Left', 'Top', 'Top Right', 'Left', 'Center', 'Right', 'Bottom Left', 'Bottom', 'Bottom Right'],
+      refHintLabels: ['左上', '上', '右上', '左', '居中', '右', '左下', '下', '右下'],
         isMac: /mac/i.test($.os),
         uiOpacity: .97 // UI window opacity. Range 0-1
       },
@@ -86,7 +87,7 @@ function main() {
       idx = 0;
   for (var i = 0; i < 3; i++) {
     for (var j = 0; j < 3; j++) {
-      refArr[idx] = addRadiobutton(refPnl, j, i, CFG.refHint[idx]);
+      refArr[idx] = addRadiobutton(refPnl, j, i, CFG.refHintLabels[idx]);
       idx++;
     }
   }

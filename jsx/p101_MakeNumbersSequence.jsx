@@ -273,8 +273,8 @@ function main() {
       
     var overviewText = overviewPnl.add('statictext', undefined,
         SCRIPT.name + ' ' + SCRIPT.version + '\n\n' + 
-        'Fills a range of selected text objects with numbers incremented based on the input data. ' + 
-        '\n\nSupports custom sorting patterns, leading zeros, shuffling, and placeholder text replacement.', 
+        '按输入数据生成递增编号，批量填充到所选文本对象。' + 
+        '\n\n支持自定义排序规则、补前导零、随机打乱以及占位符文本替换。', 
         { multiline: true });
     overviewText.preferredSize.width = 280;
     overviewText.preferredSize.height = 130;
@@ -628,7 +628,7 @@ function isCorrectEnv() {
       case /version/g.test(arg):
         var rqdVers = parseFloat(arg.split(':')[1]);
         if (parseFloat(app.version) < rqdVers) {
-          alert('版本不匹配\n抱歉，此脚本仅支持 Illustrator v.' + rqdVers + ' and later', '脚本错误');
+          alert('版本不匹配\n抱歉，此脚本仅支持 Illustrator v.' + rqdVers + ' 及以上版本', '脚本错误');
           return false;
         }
         break;
@@ -641,7 +641,7 @@ function isCorrectEnv() {
       case /selection/g.test(arg):
         var rqdLen = parseFloat(arg.split(':')[1]);
         if (app.selection.length < rqdLen || selection.typename === 'TextRange') {
-          alert('选中对象过少\n请至少选择 ' + rqdLen + ' text(s) and try again', '脚本错误');
+          alert('选中对象过少\n请至少选择 ' + rqdLen + ' 个文本对象后重试', '脚本错误');
           return false;
         }
         break;

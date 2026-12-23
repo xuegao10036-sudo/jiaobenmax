@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="jiaobenmax" ExtensionBundleVersion="1.1.0" ExtensionBundleName="AI Scripts Panel">
+<ExtensionManifest Version="7.0" ExtensionBundleId="jiaobenmax" ExtensionBundleVersion="1.2.0" ExtensionBundleName="AI Scripts Panel">
 	<ExtensionList>
-		<Extension Id="jiaobenmax.panel" Version="1.1.0"/>
+		<Extension Id="jiaobenmax.panel" Version="1.2.0"/>
 	</ExtensionList>
 	<ExecutionEnvironment>
 		<HostList>
@@ -11,7 +11,7 @@
 			<Locale Code="All"/>
 		</LocaleList>
 		<RequiredRuntimeList>
-			<RequiredRuntime Name="CSXS" Version="9.0"/>
+			<RequiredRuntime Name="CSXS" Version="8.0"/>
 		</RequiredRuntimeList>
 	</ExecutionEnvironment>
 	<DispatchInfoList>

@@ -61,50 +61,50 @@ function main() {
       };
 
   var LABEL = {
-        compound: '<Compound Path>',
-        graph: '<Graph>',
-        group: '<Group>',
-        legacy: '<Legacy Text>',
-        link: '<Linked File>',
-        mesh: '<Mesh>',
-        nonative: '<Non-Native Art>',
-        image: '<Image>',
+        compound: '<复合路径>',
+        graph: '<图表>',
+        group: '<编组>',
+        legacy: '<旧版文本>',
+        link: '<链接文件>',
+        mesh: '<网格>',
+        nonative: '<非原生图稿>',
+        image: '<图像>',
         errDoc: '错误\n请打开一个文档后重试',
-        warning: 'Warning: in the document over ' + CFG.limit + ' objects.\nThe script can run slowly',
-        query: 'Query:',
-        mode: 'Search By:',
-        scope: 'Search In:',
-        modeName: 'Name',
-        modeType: 'Type',
-        modeText: 'Text Contents',
-        empty: 'No results found',
-        list: 'List of document objects that match by name.\nUse \u2318 Cmd (Ctrl) or \u21e7 Shift to select list items\nand document objects',
-        allLayers: 'Include Locked & Hidden Layers',
-        noZoom: 'Zoom To Selection (Ratio: ' + CFG.minZoom + '-1)',
-        item: 'Item',
-        layer: 'Layer',
-        type: 'Type',
-        hidden: 'Hidden',
-        locked: 'Locked',
-        search: 'Search',
-        clear: 'Clear unput',
-        wait: 'Waiting...',
+        warning: '警告：文档中的对象超过 ' + CFG.limit + ' 个，\n脚本运行可能较慢',
+        query: '查找：',
+        mode: '查找方式：',
+        scope: '查找范围：',
+        modeName: '名称',
+        modeType: '类型',
+        modeText: '文本内容',
+        empty: '没有找到结果',
+        list: '列出文档中名称匹配的对象。\n按住 ⌘ Cmd（Ctrl）或 ⇧ Shift 可同时选中\n列表项与文档对象',
+        allLayers: '包含锁定和隐藏的图层',
+        noZoom: '缩放至所选对象（比例：' + CFG.minZoom + '-1）',
+        item: '对象',
+        layer: '图层',
+        type: '类型',
+        hidden: '隐藏',
+        locked: '锁定',
+        search: '查找',
+        clear: '清空输入',
+        wait: '处理中…',
         close: '关闭'
       };
 
   var TYPE_MAP = {
-    'PathItem': 'Path',
-    'CompoundPathItem': 'Compound Path',
-    'GroupItem': 'Group',
-    'TextFrame': 'Text',
-    'PlacedItem': 'Linked File',
-    'RasterItem': 'Raster Image',
-    'SymbolItem': 'Symbol',
-    'MeshItem': 'Mesh',
-    'PluginItem': 'Plugin Item',
-    'GraphItem': 'Graph',
-    'LegacyTextItem': 'Legacy Text (AI v10)',
-    'NonNativeItem': 'Non-Native'
+    'PathItem': '路径',
+    'CompoundPathItem': '复合路径',
+    'GroupItem': '编组',
+    'TextFrame': '文本',
+    'PlacedItem': '链接文件',
+    'RasterItem': '栅格图像',
+    'SymbolItem': '符号',
+    'MeshItem': '网格',
+    'PluginItem': '插件对象',
+    'GraphItem': '图表',
+    'LegacyTextItem': '旧版文本 (AI v10)',
+    'NonNativeItem': '非原生对象'
   };
 
   if (!/illustrator/i.test(app.name)) {
@@ -182,11 +182,11 @@ function main() {
   scopeGroup.add('statictext', undefined, LABEL.scope);
 
   var scopeList = [
-        'Document',
-        'Layer: ' + actLayName,
-        'Artboard: ' + actAbName
+        '文档',
+        '图层：' + actLayName,
+        '画板：' + actAbName
       ];
-  if (selItems.length) scopeList.unshift('Selection');
+  if (selItems.length) scopeList.unshift('选中对象');
 
   var scopeDdl = scopeGroup.add('dropdownlist', undefined, scopeList);
       scopeDdl.selection = 0;
@@ -358,15 +358,15 @@ function main() {
 
     if (!namedItems.length) {
       var scope = scopeDdl.selection.text;
-      if (/selection/i.test(scope)) {
+      if (/^(选中|selection)/i.test(scope)) {
         namedItems = [].concat(selNamedItems);
-      } else if (/document/i.test(scope)) {
+      } else if (/^(文档|document)/i.test(scope)) {
         var docItems = [];
         getLayersItems(doc.layers, docItems);
         namedItems = getNamedItems(docItems);
-      } else if (/layer/i.test(scope)) {
+      } else if (/^(图层|layer)/i.test(scope)) {
         namedItems = [].concat(layNamedItems);
-      } else if (/artboard/i.test(scope)) {
+      } else if (/^(画板|artboard)/i.test(scope)) {
         namedItems = [].concat(abNamedItems);
       }
     }

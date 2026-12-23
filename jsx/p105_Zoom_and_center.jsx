@@ -48,7 +48,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 function main() {
   var SCRIPT = {
-        name: 'Zoom and Center',
+        name: '缩放并居中',
         version: 'v1.3'
       };
 
@@ -419,7 +419,7 @@ function invokeUI(SCRIPT, CFG) {
   // The number depends on the performance of the computer 
   if (doc.pageItems.length > CFG.limit) {
     var info = win.add('statictext', undefined, '', { multiline: true });
-        info.text = '文档中画板数量超过 ' + CFG.limit + ' items. The script can run slowly';
+        info.text = '文档中的对象超过 ' + CFG.limit + ' 个，脚本运行可能较慢';
         info.justify = 'center';
   }
 

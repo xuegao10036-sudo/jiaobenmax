@@ -47,7 +47,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'SelectBySwatches',
+        name: '按色板选择对象',
         version: 'v0.3.2'
       },
       CFG = {

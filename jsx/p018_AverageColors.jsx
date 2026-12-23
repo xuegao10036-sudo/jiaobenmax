@@ -129,7 +129,7 @@ function isCorrectEnv() {
       case /selection/g.test(arg):
         var rqdLen = parseFloat(arg.split(':')[1]);
         if (app.selection.length < rqdLen) {
-          alert('选中对象过少\n请选择 ' + rqdLen + ' item(s) and try again', '脚本错误');
+          alert('选中对象过少\n请至少选择 ' + rqdLen + ' 个对象后重试', '脚本错误');
           return false;
         }
         break;
@@ -235,7 +235,7 @@ function invokeUI(title, cfgFile, items, grpData) {
   var lastCfg = loadSettings(cfgFile) || {};
   var doc = app.activeDocument;
   var isRgb = /rgb/i.test(doc.documentColorSpace);
-  var isUndo = false; // For preview functionality
+  var isUndo = false; // For preaiew functionality
 
   var win = new Window('dialog', title.name + ' ' + title.version);
       win.orientation = 'row';
@@ -443,17 +443,17 @@ function invokeUI(title, cfgFile, items, grpData) {
 
     var overviewText = overviewPnl.add('statictext', undefined,
         title.name + ' ' + title.version + '\n\n' +
-        'Calculates the average color of selected vector paths, compounds, ' +
-        'and text frames, then applies it as a solid fill or stroke.\n\n' +
-        'Options:\n' +
-        '\u2022 Entire Selection: Mixes all objects into one averaged color.\n' +
-        '\u2022 Per Group: Averages colors within each group separately.\n' +
-        '\u2022 Gradients Separately: Averages each selected gradient individually.\n' +
-        '\u2022 Simple: Standard arithmetic average based on color count.\n' +
-        '\u2022 Square Root: Accounts light energy. Prevents muddy transitions, keeping colors vibrant.\n' +
-        '\u2022 Area-Weighted: Accounts for object size and font dimensions. Larger elements have a stronger impact.\n' +
-        '\u2022 Target Attributes: Select whether to process only Fills, only Strokes, calculate them Separately, or Combine both into a single shared color.\n' +
-        '\u2022 Swatches: Add averaged colors to the Swatches panel.', 
+        '计算所选矢量路径、复合路径和文本帧的平均颜色，' +
+        '并以纯色填充或描边应用。\n\n' +
+        '选项：\n' +
+        '\u2022 整个选区：把所有对象混合为一个平均色。\n' +
+        '\u2022 按编组：分别计算每个编组内的平均色。\n' +
+        '\u2022 渐变分别处理：每个所选渐变单独计算平均色。\n' +
+        '\u2022 简单平均：按颜色数量做标准算术平均。\n' +
+        '\u2022 平方根：计入光能量，避免过渡发灰，让颜色更鲜艳。\n' +
+        '\u2022 面积加权：计入对象尺寸和字号，较大元素影响更大。\n' +
+        '\u2022 目标属性：可选择只处理填充、只处理描边、分别计算，或合并为同一个颜色。\n' +
+        '\u2022 色板：把平均色添加到色板面板。', 
         { multiline: true });
     overviewText.preferredSize.width = 350;
     overviewText.preferredSize.height = parseInt(app.version) > 16 ? 345 : 235;
@@ -1085,7 +1085,7 @@ function addSwatch(avgColor, isGlobal, isAddGroup) {
   }
 
   if (isAddGroup) {
-    var groupName = 'AVG Colors';
+    var groupName = '平均颜色';
     var tgtGroup;
     try {
       tgtGroup = doc.swatchGroups.getByName(groupName);

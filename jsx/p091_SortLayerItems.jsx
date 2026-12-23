@@ -33,7 +33,7 @@
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'Sort Layer Items',
+        name: '排序图层对象',
         version: 'v.0.1'
       },
       CFG = {
@@ -67,7 +67,7 @@ function main() {
   var activeRb = layersPnl.add('radiobutton', undefined, '当前 <' + shortName + '>');
       activeRb.value = true;
 
-  var allRb = layersPnl.add('radiobutton', undefined, docLayers.length + ' visible & unlocked layers');
+  var allRb = layersPnl.add('radiobutton', undefined, docLayers.length + ' 个可见且未锁定的图层');
 
   // Options
   var optGrp = win.add('group');

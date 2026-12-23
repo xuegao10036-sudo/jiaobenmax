@@ -55,7 +55,8 @@ function main() {
 
   var refPointArr = new Array(9); // Reference points array
   var refPointDef = [false, false, false, false, true, false, false, false, false];   // Default values for reference points
-  var refHints = ['Top Left', '上', 'Top Right', '左', 'Center', '右', 'Bottom Left', '下', 'Bottom Right']; // Reference point names
+  var refHints = ['Top Left', 'Top', 'Top Right', 'Left', 'Center', 'Right', 'Bottom Left', 'Bottom', 'Bottom Right']; // Reference point names
+  var refHintLabels = ['左上', '上', '右上', '左', '居中', '右', '左下', '下', '右下']; // Reference point tooltips
 
   var doc = app.activeDocument;
 
@@ -92,7 +93,7 @@ function main() {
   var idx = 0;
   for (var i = 0; i < 3; i++) {
     for (var j = 0; j < 3; j++) {
-      refPointArr[idx] = addRadio(refPnl, j, i, refPointDef[idx], refHints[idx]);
+      refPointArr[idx] = addRadio(refPnl, j, i, refPointDef[idx], refHintLabels[idx]);
       idx++;
     }
   }

@@ -50,7 +50,7 @@ function main() {
         actionSet: SCRIPT.name + SCRIPT.version,
         actionName: 'ActivateClip',
         actionPath: Folder.myDocuments + '/Adobe Scripts/',
-        lay: 'Remove This Layer',
+        lay: '临时蒙版层',
         limit: 10 // When the amount of selected items, full-screen mode is enabled
       };
 
@@ -69,7 +69,7 @@ function main() {
     return;
   }
 
-  var isReady = confirm('This script requires you to select opacity masks only to enable the Clip. Have you selected them only?');
+  var isReady = confirm('此脚本要求只选中不透明度蒙版对象才能启用剪切。确认当前只选中了蒙版对象吗？');
   if (!isReady) return;
 
   var doc = activeDocument,

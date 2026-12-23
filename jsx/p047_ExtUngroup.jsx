@@ -34,9 +34,9 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Global variables
 var SCRIPT_NAME  = 'ExtUngroup',
     SCRIPT_VERSION = 'v.1.2.1';
-var doc = app.activeDocument;
 
 if (app.documents.length > 0) {
+  var doc = app.activeDocument;
   try {
     var currLayer = doc.activeLayer,
         boardNum = doc.artboards.getActiveArtboardIndex() + 1,
@@ -142,7 +142,7 @@ if (app.documents.length > 0) {
       win.close();
     }
   } catch (e) {
-    // showError(e);
+    showError(e);
   }
 } else {
   alert(SCRIPT_NAME + '\n请先打开一个文档再运行此脚本。');

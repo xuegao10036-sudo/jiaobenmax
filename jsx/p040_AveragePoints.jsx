@@ -761,8 +761,8 @@ function applyAverageAndJoin(points, settings) {
     var failed = joinPaths(clusters, points, onProgress);
     if (failed > 0) {
       alert(
-        failed + ' pair(s) could not be joined\n' +
-        'Their paths were already merged by an earlier join',
+        failed + ' 对对象无法连接\n' +
+        '它们的路径已经在之前的连接操作中合并了',
         '脚本错误'
       );
     }

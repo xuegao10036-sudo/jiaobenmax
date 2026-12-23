@@ -43,15 +43,15 @@ function main() {
 
   var CFG = {
         refPoints: [
-            { label: '┌', name: 'Top Left' },
+            { label: '┌', name: '左上' },
             { label: '┬', name: '上' },
-            { label: '┐', name: 'Top Right' },
+            { label: '┐', name: '右上' },
             { label: '├', name: '左' },
-            { label: '┼', name: 'Center' },
+            { label: '┼', name: '居中' },
             { label: '┤', name: '右' },
-            { label: '└', name: 'Bottom Left' },
+            { label: '└', name: '左下' },
             { label: '┴', name: '下' },
-            { label: '┘', name: 'Bottom Right' },
+            { label: '┘', name: '右下' },
           ],
         units: getUnits(),
         aiVers: parseFloat(app.version),
@@ -312,8 +312,8 @@ function main() {
         overviewPnl.margins = [10, 15, 10, 8];
       
     var overviewText = overviewPnl.add('statictext', undefined,
-        SCRIPT.name + ' ' + SCRIPT.version + '\n\n' + "Unlike Illustrator's native tools, " + 
-        "this script allows you to enter exact dimensions for any selection of anchor points.", 
+        SCRIPT.name + ' ' + SCRIPT.version + '\n\n' + "与 Illustrator 自带工具不同，" + 
+        "此脚本可以为任意选中的锚点输入精确的尺寸。", 
         { multiline: true });
     overviewText.preferredSize.width = 280;
     overviewText.preferredSize.height = 80;

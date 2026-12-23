@@ -94,7 +94,7 @@ function main() {
       isArtboard.value = !isSelObj.value;
 
   var absInp = targetPnl.add('edittext', undefined, 1 + '-' + docAbs.length);
-      absInp.helpTip = '当前画板：' + 1 + '\nDocument artboards: ' + docAbs.length;
+      absInp.helpTip = '当前画板：' + 1 + '\n文档画板数：' + docAbs.length;
       absInp.characters = 6;
       absInp.enabled = isArtboard.value;
 
@@ -179,7 +179,7 @@ function main() {
       angPnl.margins = CFG.uiMargins;
 
   angPnl.add('statictext', undefined, '角度：');
-  var angleDdl = angPnl.add('dropdownlist', undefined, ['0\u00B0', '90\u00B0 Clockwise', '90\u00B0 Counter Clockwise', '180\u00B0']);
+  var angleDdl = angPnl.add('dropdownlist', undefined, ['0\u00B0', '顺时针 90\u00B0', '逆时针 90\u00B0', '180\u00B0']);
       angleDdl.selection = 0;
 
   // FONT
@@ -248,7 +248,7 @@ function main() {
   // CC 2020 v24.3 crashes when undoing text frame changes
   if (CFG.is2020) {
     isPreview.enabled = false;
-    isPreview.helpTip = "Preview disabled for CC 2020\ndue to critical bug";
+    isPreview.helpTip = "由于存在严重 bug，CC 2020 下已禁用预览";
   }
 
   var cancel, ok;
@@ -745,7 +745,7 @@ function isCorrectEnv() {
       case /version/g.test(arg):
         var rqdVers = parseFloat(arg.split(':')[1]);
         if (parseFloat(app.version) < rqdVers) {
-          alert('版本不匹配\n抱歉，此脚本仅支持 Illustrator v.' + rqdVers + ' and later', '脚本错误');
+          alert('版本不匹配\n抱歉，此脚本仅支持 Illustrator v.' + rqdVers + ' 及以上版本', '脚本错误');
           return false;
         }
         break;
@@ -758,7 +758,7 @@ function isCorrectEnv() {
       case /selection/g.test(arg):
         var rqdLen = parseFloat(arg.split(':')[1]);
         if (app.selection.length < rqdLen || selection.typename === 'TextRange') {
-          alert('选中对象过少\n请至少选择 ' + rqdLen + ' object and try again', '脚本错误');
+          alert('选中对象过少\n请至少选择 ' + rqdLen + ' 个对象后重试', '脚本错误');
           return false;
         }
         break;
@@ -800,7 +800,7 @@ function getItemsData(coll) {
     var bnds = isArtboard ? item.artboardRect : getVisibleBounds(item, 'geometricBounds');
     var name = isArtboard ? item.name : getName(item);
     if (!name.length) {
-      name = isArtboard ? 'Unnamed Artboard' : 'Unnamed Object';
+      name = isArtboard ? '未命名画板' : '未命名对象';
     }
 
     data.push({
@@ -915,7 +915,7 @@ function getName(item) {
   }
 
   if (item.typename === 'PlacedItem') {
-    return item.file && item.file.name ? item.file.name : '<Linked File>';
+    return item.file && item.file.name ? item.file.name : '<链接文件>';
   }
 
   return item.name || '';
@@ -1036,7 +1036,7 @@ function addNameLabel(item, itemData, params) {
   if (/placed|raster/i.test(item.typename)) {
     nameStr = params.isExtension ? f.name : f.name.replace(/\.[^\.]+$/, '');
     if (nameStr.length && params.isRename) item.name = decodeURI(nameStr);
-    if (!nameStr.length) nameStr = 'Missing Image';
+    if (!nameStr.length) nameStr = '缺失的图片';
   } else {
     nameStr = itemData.name;
   }

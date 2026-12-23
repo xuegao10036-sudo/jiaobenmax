@@ -46,8 +46,8 @@ function main() {
     selection = null;
     app.redraw();
     alert('路径问题\n'
-    + 'Due to the Illustrator error, resulting paths get split.\n'
-    + 'Please try to change or move the paths slightly before run script.', '脚本错误');
+    + '由于 Illustrator 自身的错误，生成的路径会被拆开。\n'
+    + '请先稍微修改或移动路径，然后再运行脚本。', '脚本错误');
     app.undo();
     return;
   }

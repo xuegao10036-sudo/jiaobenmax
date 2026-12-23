@@ -82,7 +82,7 @@ function main() {
         errOverB: { en: 'BOTTOM, ', zh: '下，', ru: 'НИЖНЕЙ, ' },
         errOverTip: { en: '\n\nTry smaller distance or different range', zh: '\n\n请尝试更小的距离或更换范围',
                       ru: '\n\nПопробуйте меньший сдвиг или другой диапазон' },
-        warning: { en: 'The document has over ', zh: '文档中画板数量超过 ' + CFG.limit + ' objects. The script can run slowly',
+        warning: { en: 'The document has over ' + CFG.limit + ' objects. The script can run slowly', zh: '文档中画板数量超过 ' + CFG.limit + ' 个对象，脚本运行可能较慢',
                     ru: 'В документе свыше ' + CFG.limit + ' объектов. Скрипт может работать медленно' },
         range: { en: 'Artboards range', zh: '画板范围', ru: 'Номера артбордов' },
         placeholder: { en: 'all artboards', zh: '全部画板', ru: 'все артборды' },

@@ -41,7 +41,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 function main() {
   var SCRIPT = {
-        name: 'Cycle Colors',
+        name: '对象颜色轮换',
         version: 'v.0.4.2'
       },
       CFG = {

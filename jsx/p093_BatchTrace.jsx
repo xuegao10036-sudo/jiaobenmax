@@ -163,7 +163,7 @@ function main() {
   }
 
   srcBtn.onClick = function () {
-    var dir = Folder.selectDialog('Select the source folder...');
+    var dir = Folder.selectDialog('选择源文件夹...');
     if (dir !== null) {
       srcLbl.text = decodeURI(dir);
       imgDir = dir;

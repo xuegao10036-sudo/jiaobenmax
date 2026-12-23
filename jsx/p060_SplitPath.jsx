@@ -44,7 +44,7 @@ $.localize = true; // Enabling automatic localization
 
 function main() {
   var SCRIPT = {
-        name: 'SplitPath',
+        name: '路径相减',
         version: 'v1.3.1'
       },
       CFG = {

@@ -41,7 +41,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'Artboards Remapper',
+        name: '画板名导入导出',
         version: 'v0.2.1'
       };
 
@@ -164,7 +164,7 @@ function main() {
         var type = (CFG.isMac) ? function(f) {
           return f instanceof Folder || (f instanceof File && f.name.match(/(.txt)$/));
         } : '*.txt;';
-        CFG.file = File.openDialog('Choose TXT file...', type, false);
+        CFG.file = File.openDialog('选择 TXT 文件...', type, false);
       }
       abNames = parseFromText(CFG.file);
       if (abNames.length) {
@@ -205,7 +205,7 @@ function isCorrectEnv() {
       case /version/g.test(arg):
         var rqdVers = parseFloat(arg.split(':')[1]);
         if (parseFloat(app.version) < rqdVers) {
-          alert('版本不匹配\n抱歉，此脚本仅支持 Illustrator v.' + rqdVers + ' and later', '脚本错误');
+          alert('版本不匹配\n抱歉，此脚本仅支持 Illustrator v.' + rqdVers + ' 及以上版本', '脚本错误');
           return false;
         }
         break;

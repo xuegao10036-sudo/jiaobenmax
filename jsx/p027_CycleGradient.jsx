@@ -34,7 +34,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 function main() {
   var SCRIPT = {
-        name: 'CycleGradient',
+        name: '渐变色轮换',
         version: 'v.0.1'
       },
       CFG = {

@@ -37,7 +37,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'Color Group Replacer',
+        name: '色组专色替换',
         version: 'v.0.1'
       },
       CFG = {

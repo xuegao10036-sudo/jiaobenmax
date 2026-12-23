@@ -36,7 +36,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 function main() {
   var SCRIPT = {
-    name: 'Align Text Baseline',
+    name: '文本基线对齐',
     version: 'v0.1.1'
   },
   CFG = {

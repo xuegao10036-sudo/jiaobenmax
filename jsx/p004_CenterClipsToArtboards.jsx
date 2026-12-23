@@ -35,7 +35,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 // Main function
 function main() {
   var SCRIPT = {
-        name: 'Center Clips To Artboards',
+        name: '剪切组居中画板',
         version: 'v.0.1'
       };
 

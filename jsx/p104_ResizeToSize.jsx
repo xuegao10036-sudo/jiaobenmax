@@ -63,10 +63,11 @@ function main () {
         isScaleStroke: preferences.getBooleanPreference('scaleLineWeight'),
         isScalePattern: preferences.getBooleanPreference('transformPatterns'),
         refActive: preferences.getIntegerPreference('plugin/Transform/AnchorPoint'),
-        refPointsHint: ['Top Left', '上', 'Top Right',
-                        '左', 'Center', '右',
-                        'Bottom Left', '下', 'Bottom Right'
+        refPointsHint: ['Top Left', 'Top', 'Top Right',
+                        'Left', 'Center', 'Right',
+                        'Bottom Left', 'Bottom', 'Bottom Right'
                       ],
+        refPointsLabels: ['左上', '上', '右上', '左', '居中', '右', '左下', '下', '右下'],
         sideList: ['W\u0332idth', 'H\u0332eight', 'L\u0332arger', 'S\u0332maller', 'R\u0332andom'],
         uiMargins: [10, 15, 10, 10]
       },
@@ -127,11 +128,11 @@ function main () {
 
   var vbRb = bndsPnl.add('radiobutton', undefined, '可视边界'); // Unicode V̲
       vbRb.helpTip = '对象的外框，\n包含描边宽度。' +
-                        '\nCheck Preferences > General >\nUse Preview Bounds,' +
-                        '\nView > Show bounding box';
+                        '\n请在 首选项 > 常规 中勾选\n「使用预览边界」，' +
+                        '\n并在 视图 菜单中勾选「显示定界框」';
   var gbRb = bndsPnl.add('radiobutton', undefined, '几何边界'); // Unicode G̲
       gbRb.helpTip = '对象的外框，\n不含描边宽度。' +
-                        'Uncheck Preferences > \nGeneral > Use Preview Bounds.';
+                        '请在 首选项 > 常规 中\n取消勾选「使用预览边界」。';
 
   CFG.isInclStroke ? vbRb.value = true : gbRb.value = true;
 
@@ -162,7 +163,7 @@ function main () {
   var idx = 0;
   for (var i = 0; i < 3; i++) {
     for (var j = 0; j < 3; j++) {
-      refPointArr[idx] = addRadiobutton(refPointPnl, j, i, CFG.refPointsHint[idx]);
+      refPointArr[idx] = addRadiobutton(refPointPnl, j, i, CFG.refPointsLabels[idx]);
       idx++;
     };
   };
@@ -204,7 +205,7 @@ function main () {
   var isStrokePatt = prefsColTwo.add('checkbox', undefined, '描边图案'); // Unicode t̲
       isStrokePatt.value = CFG.isScalePattern;
 
-  var hint = win.add('statictext', undefined, '快速调用：' + CFG.modKey + ' + underlined key/digit');
+  var hint = win.add('statictext', undefined, '快速调用：' + CFG.modKey + ' + 带下划线的字母/数字');
       hint.justify = 'center';
       hint.enabled = false;
 

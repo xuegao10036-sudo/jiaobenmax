@@ -37,7 +37,7 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false); // Fix dr
 
 function main() {
   var SCRIPT = {
-    name: 'Color Corrector',
+    name: '颜色通道校正',
     version: 'v0.1.2'
   };
 

@@ -77,19 +77,40 @@
     return DATA.groups.filter(function (g) { return g.key !== 'all'; });
   }
 
+  function groupHasMatch(key) {
+    for (var i = 0; i < DATA.scripts.length; i++) {
+      var s = DATA.scripts[i];
+      if (s.group === key && match(s)) return true;
+    }
+    return false;
+  }
+
+  function clearQuery() {
+    el.q.value = '';
+    state.query = '';
+    el.qClear.className = 'qclear';
+  }
+
   /* ---------------- 渲染：页签 ---------------- */
   function renderTabs() {
     var html = '';
     var n = favCount();
     var activeKey = state.mode === 'fav' ? 'fav' : state.active;
+    var q = state.query.trim();
 
     html += '<button class="tab' + (activeKey === 'fav' ? ' on' : '') +
       (n === 0 ? ' dim' : '') + '" data-g="fav">常用<span class="n">' + n + '</span></button>';
 
     groupList().forEach(function (g) {
-      var c = DATA.scripts.filter(function (s) { return s.group === g.key; }).length;
+      var total = 0, c = 0;
+      DATA.scripts.forEach(function (s) {
+        if (s.group !== g.key) return;
+        total++;
+        if (!q || match(s)) c++;
+      });
       html += '<button class="tab' + (activeKey === g.key ? ' on' : '') +
-        '" data-g="' + g.key + '">' + esc(g.label) + '<span class="n">' + c + '</span></button>';
+        (q && c === 0 ? ' dim' : '') + '" data-g="' + g.key + '">' + esc(g.label) +
+        '<span class="n">' + (q ? c : total) + '</span></button>';
     });
 
     el.tabs.innerHTML = html;
@@ -177,7 +198,13 @@
     if (state.mode !== 'sections' || state.lock) return;
 
     var secs = el.list.querySelectorAll('.sec[data-g]');
-    if (!secs.length) return;
+    if (!secs.length) {
+      if (state.active) {
+        state.active = '';
+        renderTabs();
+      }
+      return;
+    }
 
     var top = el.list.scrollTop + 24;
     var current = secs[0].getAttribute('data-g');
@@ -230,13 +257,14 @@
     // 兜底：rAF 不触发时直接跳
     setTimeout(function () {
       if (started || myId !== animId) return;
+      started = true;
       el.list.scrollTop = y;
       state.lock = 0;
       updateActive();
     }, 120);
 
     function step(ts) {
-      if (myId !== animId) return;
+      if (myId !== animId || started) return;
       started = true;
       if (!t0) t0 = ts;
       var p = Math.min(1, (ts - t0) / dur);
@@ -254,7 +282,11 @@
 
   /* ---------------- 执行 ---------------- */
   function runScript(s) {
-    if (state.running) return;
+    if (state.running) {
+      var cur = DATA.scripts.filter(function (x) { return x.id === state.running; })[0];
+      toast('正在运行：' + (cur ? cur.name : state.running) + '，请等它结束');
+      return;
+    }
     state.running = s.id;
     markBusy();
     setStatus('运行中 · ' + s.name, '');
@@ -264,15 +296,19 @@
       state.running = null;
       markBusy();
 
-      if (res === 'OK' || res === '"OK"') {
+      var raw = (res === undefined || res === null) ? '' : String(res);
+      raw = raw.replace(/^"|"$/g, '');
+
+      if (raw === 'OK') {
         setStatus('完成 · ' + s.name, 'ok');
         toast('已执行：' + s.name);
-      } else if (typeof res === 'string' && res.indexOf('ERR') === 0) {
-        var msg = res.replace(/^ERR\|?/, '').replace(/^"|"$/g, '');
-        setStatus('出错 · ' + s.name, 'err');
-        toast(msg || '脚本执行失败', true);
       } else {
-        setStatus('完成 · ' + s.name, 'ok');
+        var msg = raw.replace(/^ERR\|?/, '');
+        if (/^EvalScript error\.?$/i.test(msg)) {
+          msg = '脚本通道未就绪（EvalScript error），请右键面板「重新加载」或重启 Illustrator';
+        }
+        setStatus('出错 · ' + s.name, 'err');
+        toast(msg || '脚本执行失败（宿主没有返回结果）', true);
       }
     });
   }
@@ -317,11 +353,25 @@
 
     var wasFav = state.mode === 'fav';
     state.mode = 'sections';
-    if (wasFav) render();
+
+    // 搜索过滤下点了没有命中的分组页签：清空搜索再跳转
+    var cleared = false;
+    if (state.query.trim() && !groupHasMatch(key)) {
+      clearQuery();
+      cleared = true;
+    }
+
+    if (wasFav || cleared) render();
     if (!scrollToGroup(key)) toast('这个分组下没有内容');
   });
 
   el.list.addEventListener('click', function (e) {
+    var sec = e.target.closest('.sec[data-g]');
+    if (sec) {
+      scrollToGroup(sec.getAttribute('data-g'));
+      return;
+    }
+
     var star = e.target.closest('[data-fav]');
     if (star) {
       e.stopPropagation();
@@ -361,9 +411,7 @@
   });
 
   el.qClear.addEventListener('click', function () {
-    el.q.value = '';
-    state.query = '';
-    el.qClear.className = 'qclear';
+    clearQuery();
     render();
     el.list.scrollTop = 0;
     el.q.focus();
@@ -376,9 +424,7 @@
       el.q.select();
     }
     if (e.key === 'Escape') {
-      el.q.value = '';
-      state.query = '';
-      el.qClear.className = 'qclear';
+      clearQuery();
       render();
       el.list.scrollTop = 0;
     }
